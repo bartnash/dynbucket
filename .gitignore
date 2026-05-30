@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+.opencode/node_modules/
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs and Env
+*.log
+.env
+.DS_Store
+
+# Build outputs
+dist/
+build/
