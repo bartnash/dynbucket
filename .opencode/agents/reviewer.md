@@ -1,7 +1,7 @@
 ---
 description: Reviews code for correctness, security, and maintainability
 mode: subagent
-model: ollama/qwen3:8b
+model: ollama/granite-coding
 temperature: 0.1
 permission:
   edit: deny

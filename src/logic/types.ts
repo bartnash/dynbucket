@@ -14,6 +14,9 @@ export interface PortfolioState {
   current_return: number;
   cumulative_inflation: number;
   cumulative_inflation_history: number[];
+  last_ratio: number;
+  initial_total: number;
+  spend_history: number[];
 }
 
 export interface RealSnapshot {
@@ -48,4 +51,9 @@ export interface InitParams {
   wRate?: number;
   lowSpend?: number;
   highSpend?: number;
+  safeBufferMultiplier?: number;
+  minimumSafeBufferMultiplier?: number;
+  inflationFreezeThreshold?: number;
+  bumpWrThreshold?: number;
+  sbGrowthRate?: number;
 }

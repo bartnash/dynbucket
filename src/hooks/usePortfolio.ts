@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import type { PortfolioState, InitParams } from "../logic";
-import { initialize, yearly } from "../logic";
+import { initialize, yearly, applyActualYear } from "../logic";
 import { db, type Profile } from "../db";
 
 const EMPTY_STATE: PortfolioState = {
@@ -19,6 +19,9 @@ const EMPTY_STATE: PortfolioState = {
   current_return: 0,
   cumulative_inflation: 1,
   cumulative_inflation_history: [],
+  last_ratio: 0,
+  initial_total: 0,
+  spend_history: [],
 };
 
 export function usePortfolio() {
@@ -67,7 +70,7 @@ export function usePortfolio() {
     try {
       const profile = await db.profiles.get(id);
       if (profile) {
-        setState(profile.state);
+        setState({ ...EMPTY_STATE, ...profile.state });
         setActiveId(id);
       }
     } catch (err) {
@@ -107,6 +110,11 @@ export function usePortfolio() {
     await updateProfileState(next);
   }, [state, updateProfileState]);
 
+  const runActualYear = useCallback(async (endingGb: number, endingSb: number, endingSpendBucket: number) => {
+    const next = applyActualYear(state, endingGb, endingSb, endingSpendBucket);
+    await updateProfileState(next);
+  }, [state, updateProfileState]);
+
   const setManualState = useCallback(async (partial: Partial<PortfolioState>) => {
     const next = { ...state, ...partial, last_update: new Date().toISOString() };
     await updateProfileState(next);
@@ -125,6 +133,7 @@ export function usePortfolio() {
     loadProfile,
     deleteProfile,
     runYearly,
+    runActualYear,
     setManualState,
     isInitialized,
   };

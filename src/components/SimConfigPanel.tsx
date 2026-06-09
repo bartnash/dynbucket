@@ -71,7 +71,7 @@ export default function SimConfigPanel({
           <input type="number" value={config.savings} onChange={(e) => onChange({ savings: Math.max(0, Number(e.target.value)) })} style={inputStyle} min="0" step="10000" />
         </label>
         <label>
-          <span style={labelStyle}>Withdrawal Rate (%)</span>
+          <span style={labelStyle}>Refill Rate (%)</span>
           <input type="number" value={fmtPct(config.wRate)} onChange={(e) => onChange({ wRate: Number(e.target.value) / 100 })} style={inputStyle} min="0" step="0.5" />
         </label>
         <label>
@@ -93,6 +93,26 @@ export default function SimConfigPanel({
         <label>
           <span style={labelStyle}>Spend Ceiling ($, 0=auto)</span>
           <input type="number" value={config.highSpend} onChange={(e) => onChange({ highSpend: Math.max(0, Number(e.target.value)) })} style={inputStyle} min="0" step="1000" />
+        </label>
+        <label>
+          <span style={labelStyle}>Buffer Multiplier</span>
+          <input type="number" value={config.safeBufferMultiplier} onChange={(e) => onChange({ safeBufferMultiplier: Math.max(1, Number(e.target.value)) })} style={inputStyle} min="1" step="0.5" />
+        </label>
+        <label>
+          <span style={labelStyle}>Min Buffer Multiplier</span>
+          <input type="number" value={config.minimumSafeBufferMultiplier} onChange={(e) => onChange({ minimumSafeBufferMultiplier: Math.max(0.1, Number(e.target.value)) })} style={inputStyle} min="0.1" step="0.1" />
+        </label>
+        <label>
+          <span style={labelStyle}>Inflation Freeze Threshold</span>
+          <input type="number" value={config.inflationFreezeThreshold} onChange={(e) => onChange({ inflationFreezeThreshold: Math.max(0, Number(e.target.value)) })} style={inputStyle} min="0" step="0.1" />
+        </label>
+        <label>
+          <span style={labelStyle}>SB Growth Rate (%, 0=infl)</span>
+          <input type="number" value={fmtPct(config.sbGrowthRate)} onChange={(e) => onChange({ sbGrowthRate: Number(e.target.value) / 100 })} style={inputStyle} min="0" step="0.5" />
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", paddingTop: "1.2rem" }}>
+          <input type="checkbox" checked={config.bumpEnabled} onChange={(e) => onChange({ bumpEnabled: e.target.checked })} />
+          <span style={labelStyle}>Enable WR Bump</span>
         </label>
       </div>
 

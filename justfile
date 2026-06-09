@@ -7,36 +7,40 @@ set positional-arguments
 _default:
     @just --list
 
+# Ensure dependencies are installed
+_deps:
+    if [ ! -d node_modules ]; then npm install; fi
+
 # Start the Vite dev server
-dev:
+dev: _deps
     npm run dev
 
 # Production build (typecheck + vite build)
-build:
+build: _deps
     npm run build
 
 # TypeScript typecheck only
-typecheck:
+typecheck: _deps
     npm run typecheck
 
 # Run all tests (single run)
-test:
+test: _deps
     npm test
 
 # Run tests in watch mode
-test-watch:
+test-watch: _deps
     npm run test:watch
 
 # Run linter
-lint:
+lint: _deps
     npm run lint
 
 # Fix auto-fixable lint issues
-lint-fix:
+lint-fix: _deps
     npm run lint -- --fix
 
 # Serve production build locally (test PWA behavior)
-preview:
+preview: _deps
     npm run preview
 
 # Run full CI check suite: lint + typecheck + test

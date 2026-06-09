@@ -18,6 +18,11 @@ export default function ProfileManager({ profiles, activeId, loading, onCreate, 
   const [wRate, setWRate] = useState("6");
   const [lowSpend, setLowSpend] = useState("");
   const [highSpend, setHighSpend] = useState("");
+  const [safeBufferMultiplier, setSafeBufferMultiplier] = useState("4");
+  const [minimumSafeBufferMultiplier, setMinimumSafeBufferMultiplier] = useState("0.5");
+  const [inflationFreezeThreshold, setInflationFreezeThreshold] = useState("1.0");
+  const [bumpEnabled, setBumpEnabled] = useState(true);
+  const [sbGrowthRate, setSbGrowthRate] = useState("0");
   const [creating, setCreating] = useState(false);
 
   const handleCreate = async () => {
@@ -32,6 +37,15 @@ export default function ProfileManager({ profiles, activeId, loading, onCreate, 
     if (!isNaN(ls) && ls > 0) params.lowSpend = ls;
     const hs = parseFloat(highSpend);
     if (!isNaN(hs) && hs > 0) params.highSpend = hs;
+    const sbm = parseFloat(safeBufferMultiplier);
+    if (!isNaN(sbm) && sbm > 0) params.safeBufferMultiplier = sbm;
+    const mbm = parseFloat(minimumSafeBufferMultiplier);
+    if (!isNaN(mbm) && mbm > 0) params.minimumSafeBufferMultiplier = mbm;
+    const ift = parseFloat(inflationFreezeThreshold);
+    if (!isNaN(ift) && ift >= 0) params.inflationFreezeThreshold = ift;
+    params.bumpWrThreshold = bumpEnabled ? 1.0 : 0;
+    const sbr = parseFloat(sbGrowthRate);
+    params.sbGrowthRate = isNaN(sbr) || sbr === 0 ? -1 : sbr / 100;
     await onCreate(name.trim(), params);
     setCreating(false);
     setShowForm(false);
@@ -40,6 +54,11 @@ export default function ProfileManager({ profiles, activeId, loading, onCreate, 
     setWRate("6");
     setLowSpend("");
     setHighSpend("");
+    setSafeBufferMultiplier("4");
+    setMinimumSafeBufferMultiplier("0.5");
+    setInflationFreezeThreshold("1.0");
+    setBumpEnabled(true);
+    setSbGrowthRate("0");
   };
 
   const inputStyle: React.CSSProperties = {
@@ -132,7 +151,7 @@ export default function ProfileManager({ profiles, activeId, loading, onCreate, 
               <input type="number" value={savings} onChange={(e) => setSavings(e.target.value)} style={inputStyle} min="0" step="10000" />
             </label>
             <label style={{ flex: "1 1 120px" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Withdrawal Rate (%)</span>
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Refill Rate (%)</span>
               <input type="number" value={wRate} onChange={(e) => setWRate(e.target.value)} style={inputStyle} min="0" step="0.5" />
             </label>
           </div>
@@ -144,6 +163,28 @@ export default function ProfileManager({ profiles, activeId, loading, onCreate, 
             <label style={{ flex: "1 1 150px" }}>
               <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Spending Ceiling ($, optional)</span>
               <input type="number" value={highSpend} onChange={(e) => setHighSpend(e.target.value)} style={inputStyle} min="0" step="1000" />
+            </label>
+          </div>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <label style={{ flex: "1 1 120px" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Buffer Multiplier</span>
+              <input type="number" value={safeBufferMultiplier} onChange={(e) => setSafeBufferMultiplier(e.target.value)} style={inputStyle} min="1" step="0.5" />
+            </label>
+            <label style={{ flex: "1 1 120px" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Min Buffer Multiplier</span>
+              <input type="number" value={minimumSafeBufferMultiplier} onChange={(e) => setMinimumSafeBufferMultiplier(e.target.value)} style={inputStyle} min="0.1" step="0.1" />
+            </label>
+            <label style={{ flex: "1 1 120px" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Inflation Freeze Threshold</span>
+              <input type="number" value={inflationFreezeThreshold} onChange={(e) => setInflationFreezeThreshold(e.target.value)} style={inputStyle} min="0" step="0.1" />
+            </label>
+            <label style={{ flex: "1 1 120px" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>SB Growth % (0=infl)</span>
+              <input type="number" value={sbGrowthRate} onChange={(e) => setSbGrowthRate(e.target.value)} style={inputStyle} min="0" step="0.5" />
+            </label>
+            <label style={{ flex: "1 1 120px", display: "flex", alignItems: "center", gap: "0.5rem", paddingTop: "1.2rem" }}>
+              <input type="checkbox" checked={bumpEnabled} onChange={(e) => setBumpEnabled(e.target.checked)} />
+              <span style={{ fontSize: "0.8rem", color: "var(--color-text-muted)" }}>Enable WR Bump</span>
             </label>
           </div>
           <button

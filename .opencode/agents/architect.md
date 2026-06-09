@@ -1,7 +1,7 @@
 ---
 description: Designs system architecture, data models, and tech decisions
 mode: subagent
-model: ollama/granite4.1:8b
+model: ollama/granite-coding
 temperature: 0.0
 permission:
   edit: deny

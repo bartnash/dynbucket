@@ -6,7 +6,7 @@
       "name": "Ollama (Local)",
       "options": { "baseURL": "http://localhost:11434/v1" },
       "models": {
-	"qwen3.5:9b": {
+        "qwen3.5:9b": {
           "tools": true
         },
         "qwen3:8b": {
@@ -15,19 +15,26 @@
         "granite4.1:8b": {
           "tools": true
         },
-        "gemma4:26b": {
+        "granite-coding": {
+          "tools": true
+        },
+        "granite-fast": {
           "tools": true
         },
         "llama3.1:8b": {
           "tools": true
         },
-        "qwen3:30b-a3b": {
+        "llama-fast": {
+          "tools": true
+        },
+        "qwen-fast": {
           "tools": true
         }
+        
       }
 
     }
   },
-  "model": "ollama/granite4.1:8b",
-  "small_model": "ollama/qwen3:8b"
+  "model": "ollama/granite-coding",
+  "small_model": "ollama/qwen-fast"
 }

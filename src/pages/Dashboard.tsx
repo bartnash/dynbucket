@@ -1,9 +1,11 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { usePortfolio } from "../hooks/usePortfolio";
 import BucketCard from "../components/BucketCard";
 import GuardrailBar from "../components/GuardrailBar";
 import ProfileManager from "../components/ProfileManager";
 import AnnualUpdateForm from "../components/AnnualUpdateForm";
+import YearHistoryPanel from "../components/YearHistoryPanel";
 import Spinner from "../components/Spinner";
 import EmptyState from "../components/EmptyState";
 import { STOCK_FACTOR, toReal } from "../logic";
@@ -22,6 +24,8 @@ function formatPct(n: number): string {
 }
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+
   const {
     state,
     loading,
@@ -32,6 +36,7 @@ export default function Dashboard() {
     loadProfile,
     deleteProfile,
     runYearly,
+    runActualYear,
     setManualState,
     isInitialized,
   } = usePortfolio();
@@ -139,12 +144,34 @@ export default function Dashboard() {
                 <Stat label="Real Total" value={formatCurrency(real.total)} />
                 <Stat label="Stock %" value={formatPct(stockPct)} />
                 <Stat label="Year" value={String(state.year_count)} />
-                <Stat label="Avg Return" value={state.year_count > 0 ? formatPct(state.average_return) : "—"} />
+                <Stat label="CAGR" value={state.year_count > 0 && state.initial_total > 0 ? formatPct(Math.pow(total / state.initial_total, 1 / state.year_count) - 1) : "—"} />
+                <Stat label="Avg Market Ret" value={state.year_count > 0 ? formatPct(state.average_return) : "—"} />
                 <Stat label="Last Return" value={state.year_count > 0 ? formatPct(state.current_return) : "—"} />
               </div>
 
+              <div style={{ display: "flex", gap: "0.75rem", marginBottom: "1rem" }}>
+                <button
+                  onClick={() => navigate("/simulate", { state: { portfolioState: state } })}
+                  style={{
+                    padding: "0.6rem 1.25rem",
+                    borderRadius: "var(--radius)",
+                    border: "none",
+                    background: "var(--color-primary)",
+                    color: "#fff",
+                    cursor: "pointer",
+                    fontWeight: 600,
+                    fontSize: "0.85rem",
+                  }}
+                >
+                  Simulate from Current State
+                </button>
+              </div>
+
+              <YearHistoryPanel state={state} initialTotal={state.initial_total} />
+
               <AnnualUpdateForm
                 onRunYearly={runYearly}
+                onRunActualYear={runActualYear}
                 onManualAdjust={setManualState}
                 disabled={loading}
               />

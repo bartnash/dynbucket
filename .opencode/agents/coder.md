@@ -1,7 +1,7 @@
 ---
 description: Implements features following architecture and project conventions
 mode: subagent
-model: ollama/granite4.1:8b
+model: ollama/granite-coding
 temperature: 0.2
 ---
 You are a senior software engineer implementing features.
